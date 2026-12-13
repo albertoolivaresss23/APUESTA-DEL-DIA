@@ -1,5 +1,21 @@
 {
- "picks": [],
+ "picks": [
+  {
+   "id": "df7807df6be2c01cc46b590122c1cd7c",
+   "liga_key": "soccer_epl",
+   "liga": "EPL",
+   "local": "Coventry City",
+   "visitante": "Aston Villa",
+   "inicio": "2026-12-13T16:30:00Z",
+   "seleccion": "Aston Villa",
+   "cuota": 1.9,
+   "origen_cuota": "cuota media del mercado",
+   "probabilidad": 50.3,
+   "casas": 25,
+   "fecha": "2026-12-13",
+   "resultado": "pendiente"
+  }
+ ],
  "aviso": "",
- "actualizado": null
+ "actualizado": "2026-12-13T10:35:11.218955+00:00"
 }
