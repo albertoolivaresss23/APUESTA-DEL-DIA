@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apuesta del día · Cuota 2</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#14171c;--mu:#667085;--bd:#e2e5ea;--ok:#12805c;--ko:#c0392b;--pe:#b7791f;--ac:#2257d6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#181c22;--tx:#eef0f3;--mu:#98a1ae;--bd:#2a303a;--ok:#3ecf9a;--ko:#ff7b6b;--pe:#f0b44c;--ac:#7aa2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:16px}
+.lab{color:var(--mu);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.match{font-size:20px;font-weight:700;margin:4px 0}
+.sel{font-size:18px;margin:6px 0 12px}
+.big{display:flex;gap:28px;flex-wrap:wrap}
+.big b{display:block;font-size:30px;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.stats b{display:block;font-size:22px}
+.ok{color:var(--ok)}.ko{color:var(--ko)}.pe{color:var(--pe)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:12px}
+input[type=number]{width:84px;padding:6px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px}
+.badge{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid currentColor}
+.small{color:var(--mu);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>⚽ Apuesta del día · cuota ≈ 2</h1>
+<div id="hoy" class="card">Cargando…</div>
+<div class="card"><div class="lab">Resumen</div><div id="stats" class="stats" style="margin-top:10px"></div></div>
+<div class="card"><div class="lab">Historial</div>
+<div class="wrap"><table><thead><tr><th>Fecha</th><th>Partido</th><th>Apuesta</th><th>Cuota</th><th>%</th><th>Resultado</th><th>Apostado (€)</th><th>Ganancia</th></tr></thead><tbody id="filas"></tbody></table></div>
+<p id="vacio" class="small" style="display:none">Todavía no hay apuestas en el historial.</p></div>
+<p class="small">El porcentaje es una estimación basada en el consenso de las casas de apuestas una vez quitado su margen; no garantiza nada. Lo que apuestas cada día se guarda solo en este navegador. Juega solo lo que puedas permitirte perder (+18).</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = n => (n > 0 ? "+" : "") + n.toFixed(2) + " €";
+let datos = {picks: []};
+let stakes = {};
+try { stakes = JSON.parse(localStorage.getItem("stakes") || "{}"); } catch (e) {}
+function guardar() { try { localStorage.setItem("stakes", JSON.stringify(stakes)); } catch (e) {} }
+
+function ganancia(p) {
+  const s = parseFloat(stakes[p.fecha]);
+  if (!s) return null;
+  if (p.resultado === "ganada") return s * (p.cuota - 1);
+  if (p.resultado === "perdida") return -s;
+  return null;
+}
+function etiqueta(r) {
+  const c = r === "ganada" ? "ok" : r === "perdida" ? "ko" : "pe";
+  const t = r === "ganada" ? "Ganada" : r === "perdida" ? "Perdida" : r === "anulada" ? "Sin resultado" : "Pendiente";
+  return `<span class="badge ${c}">${t}</span>`;
+}
+function hora(iso) {
+  return new Date(iso).toLocaleString("es-ES", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+}
+function pintar() {
+  const picks = [...datos.picks].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const p = picks[0];
+  if (p) {
+    $("hoy").innerHTML = `<div class="lab">${esc(p.fecha)} · ${esc(p.liga)}</div>
+      <div class="match">${esc(p.local)} vs ${esc(p.visitante)}</div>
+      <div class="small">${hora(p.inicio)} (hora local)</div>
+      <div class="sel">Apuesta: <b>${p.seleccion === "Draw" ? "Empate" : "Gana " + esc(p.seleccion)}</b> ${etiqueta(p.resultado)}</div>
+      <div class="big"><div><span class="lab">Cuota</span><b>${p.cuota.toFixed(2)}</b></div>
+      <div><span class="lab">Probabilidad estimada</span><b>${p.probabilidad}%</b></div></div>
+      <p class="small">Cuota de referencia: ${esc(p.origen_cuota)} (${p.casas} casas comparadas). Comprueba la cuota real en tu casa antes de apostar.</p>`;
+  } else {
+    $("hoy").innerHTML = esc(datos.aviso) || "Aún no hay apuesta. Se publicará en la próxima actualización diaria.";
+  }
+  if (p && datos.aviso) $("hoy").innerHTML += `<p class="small">${esc(datos.aviso)}</p>`;
+
+  let g = 0, v = 0, d = 0, apostado = 0, neto = 0;
+  picks.forEach(x => {
+    if (x.resultado === "ganada") g++;
+    if (x.resultado === "perdida") d++;
+    const gan = ganancia(x);
+    if (gan !== null) { neto += gan; apostado += parseFloat(stakes[x.fecha]); }
+  });
+  const tot = g + d;
+  $("stats").innerHTML = `
+    <div><span class="lab">Victorias</span><b class="ok">${g}</b></div>
+    <div><span class="lab">Derrotas</span><b class="ko">${d}</b></div>
+    <div><span class="lab">Acierto</span><b>${tot ? Math.round(g / tot * 100) + "%" : "–"}</b></div>
+    <div><span class="lab">Apostado</span><b>${apostado.toFixed(2)} €</b></div>
+    <div><span class="lab">Balance</span><b class="${neto >= 0 ? "ok" : "ko"}">${eur(neto)}</b></div>`;
+
+  $("vacio").style.display = picks.length ? "none" : "block";
+  $("filas").innerHTML = picks.map(x => {
+    const gan = ganancia(x);
+    return `<tr><td>${esc(x.fecha)}</td>
+      <td>${esc(x.local)} - ${esc(x.visitante)}${x.marcador ? ` <span class="small">(${esc(x.marcador)})</span>` : ""}</td>
+      <td>${x.seleccion === "Draw" ? "Empate" : esc(x.seleccion)}</td>
+      <td>${x.cuota.toFixed(2)}</td><td>${x.probabilidad}%</td><td>${etiqueta(x.resultado)}</td>
+      <td><input type="number" min="0" step="0.5" data-f="${esc(x.fecha)}" value="${esc(stakes[x.fecha] ?? "")}" placeholder="0"></td>
+      <td class="${gan === null ? "" : gan >= 0 ? "ok" : "ko"}">${gan === null ? "–" : eur(gan)}</td></tr>`;
+  }).join("");
+  document.querySelectorAll("input[data-f]").forEach(i => i.addEventListener("change", () => {
+    if (i.value === "") delete stakes[i.dataset.f]; else stakes[i.dataset.f] = i.value;
+    guardar(); pintar();
+  }));
+}
+fetch("historial.json?" + Date.now()).then(r => r.json()).then(d => { datos = d; pintar(); })
+  .catch(() => { $("hoy").textContent = "No se pudo cargar el historial."; });
+</script>
+</body>
+</html>
