@@ -13,9 +13,25 @@
    "probabilidad": 50.3,
    "casas": 25,
    "fecha": "2026-12-13",
+   "resultado": "ganada",
+   "marcador": "0-6"
+  },
+  {
+   "id": "782e788027c3b83404872cc28710d661",
+   "liga_key": "soccer_italy_serie_a",
+   "liga": "Serie A - Italy",
+   "local": "Atalanta BC",
+   "visitante": "Genoa",
+   "inicio": "2026-12-14T17:30:00Z",
+   "seleccion": "Atalanta BC",
+   "cuota": 1.81,
+   "origen_cuota": "cuota media del mercado",
+   "probabilidad": 52.5,
+   "casas": 24,
+   "fecha": "2026-12-14",
    "resultado": "pendiente"
   }
  ],
  "aviso": "",
- "actualizado": "2026-12-13T10:35:28.882665+00:00"
+ "actualizado": "2026-12-14T09:24:12.507657+00:00"
 }
