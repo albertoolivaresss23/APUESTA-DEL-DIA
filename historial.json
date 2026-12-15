@@ -29,9 +29,10 @@
    "probabilidad": 52.5,
    "casas": 24,
    "fecha": "2026-12-14",
-   "resultado": "pendiente"
+   "resultado": "ganada",
+   "marcador": "3-0"
   }
  ],
- "aviso": "",
- "actualizado": "2026-12-14T09:24:12.507657+00:00"
+ "aviso": "Hoy no hay ningún partido con una cuota cercana a 2 que merezca la pena.",
+ "actualizado": "2026-12-15T08:53:22.157183+00:00"
 }
