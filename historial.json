@@ -31,8 +31,23 @@
    "fecha": "2026-12-14",
    "resultado": "ganada",
    "marcador": "3-0"
+  },
+  {
+   "id": "fc73f0c76cc7c7d2a4c371486578dddd",
+   "liga_key": "soccer_epl",
+   "liga": "EPL",
+   "local": "Brentford",
+   "visitante": "Newcastle United",
+   "inicio": "2026-12-19T12:30:00Z",
+   "seleccion": "Brentford",
+   "cuota": 1.95,
+   "origen_cuota": "cuota media del mercado",
+   "probabilidad": 49.0,
+   "casas": 25,
+   "fecha": "2026-12-17",
+   "resultado": "pendiente"
   }
  ],
- "aviso": "Hoy no hay ningún partido con una cuota cercana a 2 que merezca la pena.",
- "actualizado": "2026-12-16T07:45:30.893658+00:00"
+ "aviso": "",
+ "actualizado": "2026-12-17T07:46:35.217729+00:00"
 }
