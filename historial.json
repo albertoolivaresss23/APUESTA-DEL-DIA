@@ -46,8 +46,23 @@
    "casas": 25,
    "fecha": "2026-12-17",
    "resultado": "pendiente"
+  },
+  {
+   "id": "fc73f0c76cc7c7d2a4c371486578dddd",
+   "liga_key": "soccer_epl",
+   "liga": "EPL",
+   "local": "Brentford",
+   "visitante": "Newcastle United",
+   "inicio": "2026-12-19T12:30:00Z",
+   "seleccion": "Brentford",
+   "cuota": 1.95,
+   "origen_cuota": "cuota media del mercado",
+   "probabilidad": 48.9,
+   "casas": 25,
+   "fecha": "2026-12-18",
+   "resultado": "pendiente"
   }
  ],
  "aviso": "",
- "actualizado": "2026-12-17T07:46:35.217729+00:00"
+ "actualizado": "2026-12-18T07:49:48.024782+00:00"
 }
