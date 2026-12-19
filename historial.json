@@ -61,8 +61,23 @@
    "casas": 25,
    "fecha": "2026-12-18",
    "resultado": "pendiente"
+  },
+  {
+   "id": "6a21bda9a4928a268d1cf1c325cc4c2e",
+   "liga_key": "soccer_epl",
+   "liga": "EPL",
+   "local": "Liverpool",
+   "visitante": "Tottenham Hotspur",
+   "inicio": "2026-12-19T17:30:00Z",
+   "seleccion": "Liverpool",
+   "cuota": 1.9,
+   "origen_cuota": "cuota media del mercado",
+   "probabilidad": 50.8,
+   "casas": 25,
+   "fecha": "2026-12-19",
+   "resultado": "pendiente"
   }
  ],
  "aviso": "",
- "actualizado": "2026-12-18T07:49:48.024782+00:00"
+ "actualizado": "2026-12-19T07:36:37.853934+00:00"
 }
