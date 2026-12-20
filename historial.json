@@ -45,7 +45,8 @@
    "probabilidad": 49.0,
    "casas": 25,
    "fecha": "2026-12-17",
-   "resultado": "pendiente"
+   "resultado": "perdida",
+   "marcador": "1-4"
   },
   {
    "id": "fc73f0c76cc7c7d2a4c371486578dddd",
@@ -60,7 +61,8 @@
    "probabilidad": 48.9,
    "casas": 25,
    "fecha": "2026-12-18",
-   "resultado": "pendiente"
+   "resultado": "perdida",
+   "marcador": "1-4"
   },
   {
    "id": "6a21bda9a4928a268d1cf1c325cc4c2e",
@@ -75,9 +77,25 @@
    "probabilidad": 50.8,
    "casas": 25,
    "fecha": "2026-12-19",
+   "resultado": "ganada",
+   "marcador": "2-1"
+  },
+  {
+   "id": "e00b62b544ba4129ded230c9b0070d16",
+   "liga_key": "soccer_italy_serie_a",
+   "liga": "Serie A - Italy",
+   "local": "Torino",
+   "visitante": "Cagliari",
+   "inicio": "2026-12-20T14:00:00Z",
+   "seleccion": "Torino",
+   "cuota": 2.07,
+   "origen_cuota": "cuota media del mercado",
+   "probabilidad": 46.0,
+   "casas": 25,
+   "fecha": "2026-12-20",
    "resultado": "pendiente"
   }
  ],
  "aviso": "",
- "actualizado": "2026-12-19T07:36:37.853934+00:00"
+ "actualizado": "2026-12-20T07:38:48.643851+00:00"
 }
