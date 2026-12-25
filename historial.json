@@ -126,8 +126,23 @@
    "casas": 25,
    "fecha": "2026-12-24",
    "resultado": "pendiente"
+  },
+  {
+   "id": "9b2b8f1670af8c1e03edf1e9f5e2e2f7",
+   "liga_key": "soccer_epl",
+   "liga": "EPL",
+   "local": "Aston Villa",
+   "visitante": "Leeds United",
+   "inicio": "2026-12-26T12:30:00Z",
+   "seleccion": "Aston Villa",
+   "cuota": 2.16,
+   "origen_cuota": "cuota media del mercado",
+   "probabilidad": 43.9,
+   "casas": 25,
+   "fecha": "2026-12-25",
+   "resultado": "pendiente"
   }
  ],
  "aviso": "",
- "actualizado": "2026-12-24T07:53:43.343618+00:00"
+ "actualizado": "2026-12-25T07:54:39.420564+00:00"
 }
