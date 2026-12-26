@@ -141,8 +141,23 @@
    "casas": 25,
    "fecha": "2026-12-25",
    "resultado": "pendiente"
+  },
+  {
+   "id": "7064340b123ba9c9621fc6e531258efa",
+   "liga_key": "soccer_epl",
+   "liga": "EPL",
+   "local": "Everton",
+   "visitante": "Sunderland",
+   "inicio": "2026-12-26T15:00:00Z",
+   "seleccion": "Everton",
+   "cuota": 1.93,
+   "origen_cuota": "cuota media del mercado",
+   "probabilidad": 49.7,
+   "casas": 25,
+   "fecha": "2026-12-26",
+   "resultado": "pendiente"
   }
  ],
  "aviso": "",
- "actualizado": "2026-12-25T07:54:39.420564+00:00"
+ "actualizado": "2026-12-26T07:42:26.620130+00:00"
 }
